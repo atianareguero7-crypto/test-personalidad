@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Personalidad: Superhéroes</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a2e;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background-color: #16213e;
+            max-width: 600px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 2px solid #e94560;
+        }
+        h1 { text-align: center; color: #e94560; text-transform: uppercase; }
+        .question { margin-bottom: 25px; border-bottom: 1px dashed #444; padding-bottom: 15px; }
+        p { font-weight: bold; font-size: 1.1em; }
+        label { display: block; margin: 10px 0; cursor: pointer; transition: 0.3s; }
+        label:hover { color: #e94560; }
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #e94560;
+            border: none;
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover { background-color: #ff2e63; }
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #0f3460;
+            border-radius: 10px;
+            display: none;
+            line-height: 1.6;
+        }
+        .hero-title { color: #e94560; font-size: 1.5em; display: block; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🦸‍♂️ Test de Héroes</h1>
+    <form id="quiz">
+        <div class="question">
+            <p>1. ¿Cuál es tu helado favorito?</p>
+            <label><input type="radio" name="q1" value="A" required> Chocolate</label>
+            <label><input type="radio" name="q1" value="B"> Vainilla</label>
+            <label><input type="radio" name="q1" value="C"> Fresa</label>
+        </div>
+
+        <div class="question">
+            <p>2. ¿Cómo te gusta la temperatura?</p>
+            <label><input type="radio" name="q2" value="A"> Frío</label>
+            <label><input type="radio" name="q2" value="B"> Caliente</label>
+            <label><input type="radio" name="q2" value="C"> Más o menos</label>
+        </div>
+
+        <div class="question">
+            <p>3. ¿Cuál es tu color primario favorito?</p>
+            <label><input type="radio" name="q3" value="A"> Azul</label>
+            <label><input type="radio" name="q3" value="B"> Amarillo</label>
+            <label><input type="radio" name="q3" value="C"> Rojo</label>
+        </div>
+
+        <div class="question">
+            <p>4. ¿Qué prefieres tener?</p>
+            <label><input type="radio" name="q4" value="A"> Dinero</label>
+            <label><input type="radio" name="q4" value="B"> Amigos</label>
+            <label><input type="radio" name="q4" value="C"> Amor</label>
+        </div>
+
+        <button type="button" onclick="calculateResult()">DESCUBRIR MI HÉROE</button>
+    </form>
+
+    <div id="result">
+        <strong class="hero-title" id="hero-name"></strong>
+        <span id="hero-desc"></span>
+    </div>
+</div>
+
+<script>
+    function calculateResult() {
+        const form = document.getElementById('quiz');
+        const formData = new FormData(form);
+        let counts = { A: 0, B: 0, C: 0 };
+        
+        for (let value of formData.values()) {
+            counts[value]++;
+        }
+
+        let resultType = Object.keys(counts).reduce((a, b) => counts[a] > counts[b] ? a : b);
+        
+        const resDiv = document.getElementById('result');
+        const nameText = document.getElementById('hero-name');
+        const descText = document.getElementById('hero-desc');
+
+        if (resultType === 'A') {
+            nameText.innerText = "EL VIGILANTE SERIO (Tipo Batman)";
+            descText.innerText = "Eres alguien serio que siempre hace su trabajo a tiempo, pero no eres tan amistoso y tienes la mentalidad de 'yo primero' y los otros después.";
+        } else if (resultType === 'B') {
+            nameText.innerText = "EL HÉROE AMISTOSO (Tipo Spider-Man)";
+            descText.innerText = "Eres amistoso y te gusta lo nuevo, pero no eres muy inteligente y no tomas las cosas en serio, entonces no vienen a ti para ayuda.";
+        } else {
+            nameText.innerText = "EL GUARDIÁN SIMPLE (Tipo Superman)";
+            descText.innerText = "Eres alguien simple que le gusta ver lo bien en todo, pero te consideran aburrido y no tienes la mente abierta.";
+        }
+
+        resDiv.style.display = 'block';
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+</script>
+
+</body>
+</html>
